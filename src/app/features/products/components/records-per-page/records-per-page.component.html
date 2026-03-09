@@ -1,0 +1,7 @@
+<div class="records-per-page">
+    <select id="select-size" class="select" [value]="selectedSize" (change)="onChange($event)">
+        <option *ngFor="let size of pageSizes" [value]="size">
+            {{ size }}
+        </option>
+    </select>
+</div>

@@ -1,59 +1,75 @@
-# PruebaTecnica
+# Sistema de Gestión de Productos Financieros
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.22.
+Aplicación Angular 19 para visualizar y gestionar productos financieros con búsqueda, paginación, CRUD completo y pruebas unitarias.
 
-## Development server
+## Características
 
-To start a local development server, run:
+### Junior Requirements (F1, F2, F3)
 
-```bash
-ng serve
-```
+- **F1 - Listado de Productos**: Visualiza productos desde API REST
+- **F2 - Búsqueda/Filtrado**: Busca por nombre y descripción en tiempo real
+- **F3 - Paginación**: Selecciona 5, 10 o 20 registros por página
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Bonus Features (F4, F5, F6)
 
-## Code scaffolding
+- **F4 - Agregar Producto**: Formulario reactivo con validaciones
+- **F5 - Editar Producto**: Modifica productos existentes
+- **F6 - Eliminar Producto**: Borra con confirmación modal
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Inicio Rápido
 
 ```bash
-ng generate --help
+# Instalar dependencias
+npm install
+
+# Ejecutar la aplicación
+npm start
 ```
 
-## Building
+Accede en `http://localhost:4200/`
 
-To build the project run:
+## Estructura del Proyecto
+
+```
+src/app/
+├── features/products/
+│   ├── components/
+│   │   ├── products-list/      # Lista y búsqueda
+│   │   ├── product-form/       # Formulario CRUD
+│   │   ├── confirm-modal/      # Modal confirmación
+│   │   ├── search-bar/         # Barra de búsqueda
+│   │   └── records-per-page/   # Paginación
+│   ├── models/
+│   │   └── financial-product.model.ts
+│   └── services/
+│       └── financial-product.service.ts
+```
+
+## Stack Técnico
+
+- Angular 19.2.0
+
+## Backend (Solución Implementada)
+
+Como los adjuntos del backend no se incluyeron, se implementó un servidor Express.js completo con todos los endpoints CRUD necesarios.
+
+### Instalación Backend
 
 ```bash
-ng build
+cd ../backend-productos
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+El servidor estará disponible en `http://localhost:3002`
 
-## Running unit tests
+### Endpoints API
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+GET    /bp/products              # Listar todos
+GET    /bp/products/:id          # Obtener uno
+GET    /bp/products/verification/:id  # Verificar ID existe
+POST   /bp/products              # Crear
+PUT    /bp/products/:id          # Actualizar
+DELETE /bp/products/:id          # Eliminar
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

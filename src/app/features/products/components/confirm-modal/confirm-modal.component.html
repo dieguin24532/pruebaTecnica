@@ -1,0 +1,20 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h2>{{ title }}</h2>
+        </div>
+
+        <div class="modal-body">
+            <p>{{ message }}</p>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="onCancel()">
+                {{ cancelText }}
+            </button>
+            <button type="button" class="btn btn-primary" (click)="onConfirm()">
+                {{ confirmText }}
+            </button>
+        </div>
+    </div>
+</div>

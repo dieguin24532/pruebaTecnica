@@ -1,0 +1,92 @@
+<div class="products-container" (click)="closeContextMenu()">
+    <!-- Encabezado -->
+    <div class="header">
+        <div class="banco-title">
+            <h1>BANCO</h1>
+        </div>
+    </div>
+
+    <!-- Búsqueda -->
+    <div class="search-section">
+        <app-search-bar (onSearch)="onSearch($event)"></app-search-bar>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="errorMessage" class="error-message">
+        <span class="error-icon">⚠️</span>
+        {{ errorMessage }}
+    </div>
+
+    <!-- Cargando -->
+    <div *ngIf="isLoading" class="loading">
+        Cargando productos...
+    </div>
+
+    <!-- Tabla de productos -->
+    <div *ngIf="!isLoading && displayedProducts.length > 0" class="table-wrapper">
+        <!-- Botón Agregar -->
+        <div class="table-header">
+            <button class="btn-add" (click)="openAddForm()">Agregar</button>
+        </div>
+
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th>Logo</th>
+                    <th>Nombre del producto</th>
+                    <th>Descripción <span class="info-icon">i</span></th>
+                    <th>Fecha de liberación <span class="info-icon">i</span></th>
+                    <th>Fecha de reestructuración <span class="info-icon">i</span></th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of displayedProducts" class="product-row">
+                    <td class="logo-cell">
+                        <div class="product-logo-placeholder">JG</div>
+                    </td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.description }}</td>
+                    <td>{{ product.date_release | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ product.date_revision | date:'dd/MM/yyyy' }}</td>
+                    <td class="actions-cell">
+                        <div class="menu-container">
+                            <button class="menu-btn" (click)="toggleContextMenu($event, product)">⋮</button>
+
+                            <!-- Menú contextual dropdown -->
+                            <div *ngIf="contextMenuVisible && contextMenuProduct?.id === product.id"
+                                class="context-menu">
+                                <button (click)="openEditForm(product)" class="menu-item">Editar</button>
+                                <button (click)="openDeleteConfirm(product)" class="menu-item delete">Eliminar</button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Controles de paginación -->
+        <div class="footer-controls">
+            <div class="results-info">
+                {{ totalResults }} Resultados
+            </div>
+            <app-records-per-page (onRecordsPerPageChange)="onRecordsPerPageChange($event)"></app-records-per-page>
+        </div>
+    </div>
+</div>
+
+<!-- Formulario Agregar/Editar -->
+<div *ngIf="showForm" class="modal-overlay" (click)="onFormCancel()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <app-product-form [product]="selectedProduct" [isEdit]="isEditMode" (save)="onFormSave($event)"
+            (cancel)="onFormCancel()">
+        </app-product-form>
+    </div>
+</div>
+
+<!-- Modal de Confirmación Eliminar -->
+<app-confirm-modal [isVisible]="showDeleteModal"
+    [title]="'¿Estás seguro de eliminar el producto ' + (productToDelete?.name || '') + '?'"
+    [message]="'Esta acción no se puede deshacer. El producto será eliminado permanentemente.'"
+    [confirmText]="'Eliminar'" [cancelText]="'Cancelar'" (confirm)="onConfirmDelete()" (cancel)="onCancelDelete()">
+</app-confirm-modal>

@@ -1,0 +1,7 @@
+<div class="search-bar">
+    <input type="text" class="search-input" placeholder="Search..." [value]="searchTerm"
+        (input)="onInputChange($event)" />
+    <button class="clear-btn" *ngIf="searchTerm" (click)="clearSearch()" aria-label="Limpiar búsqueda">
+        ✕
+    </button>
+</div>
